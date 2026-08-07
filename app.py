@@ -21,17 +21,15 @@ app.config.suppress_callback_exceptions = True
 
 # Load data from csv
 def load_data():
-    path_data=r'PronosticoProduccionEnergia\datos_energia.csvPronosticoProduccionEnergia\datos_energia.csv'
-    data = pd.read_csv(path_data, index_col=0)
-    data.index = pd.to_datetime(data.index)
-    data = data.sort_index()
-    data = data[['AT_load_actual_entsoe_transparency', 'forecast', 'Upper bound', 'Lower bound']]
-    data = data.dropna()
+    path_data=r'PronosticoProduccionEnergia\datos_energia.csv'
+    # Carga y preprocesa el dataset de demanda energética.
+    data = pd.read_csv(path_data)
+    data['time'] = pd.to_datetime(data['time'])
+    data.set_index('time', inplace=True)
     return data
-    
 
 # Cargar datos
-    data = load_data()
+data = load_data()
 
 # Graficar serie
 def plot_series(data, initial_date, proy):
