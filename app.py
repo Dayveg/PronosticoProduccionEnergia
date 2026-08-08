@@ -19,15 +19,22 @@ server = app.server
 app.config.suppress_callback_exceptions = True
 
 
-# Load data from csv
+# Definir el directorio base donde se encuentra app.py
+BASE_DIR = pathlib.Path(__file__).parent.resolve()
+
 def load_data():
-    path_data=r'PronosticoProduccionEnergia\datos_energia.csv'
-    # Carga y preprocesa el dataset de demanda energética.
+    # Buscar el CSV en el mismo directorio que app.py
+    path_data = BASE_DIR.joinpath("datos_energia.csv")
+    
+    # Verificación alternativa por si el CSV está dentro de una subcarpeta
+    if not path_data.exists():
+        path_data = BASE_DIR.joinpath("PronosticoProduccionEnergia", "datos_energia.csv")
+    
     data = pd.read_csv(path_data)
     data['time'] = pd.to_datetime(data['time'])
     data.set_index('time', inplace=True)
     return data
-
+    
 # Cargar datos
 data = load_data()
 
